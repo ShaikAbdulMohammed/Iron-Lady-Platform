@@ -1,0 +1,53 @@
+<div class="advisor-container">
+    <div class="chat-window">
+        <div class="chat-header">
+            <div class="avatar">🤖</div>
+            <div class="header-info">
+                <h3>Iron Lady Compass</h3>
+                <span class="status">● Online</span>
+            </div>
+        </div>
+
+        <div class="messages" #scrollContainer>
+            <div *ngFor="let msg of messages" [class.message-user]="msg.isUser" [class.message-ai]="!msg.isUser"
+                class="message-bubble">
+
+                <div class="bubble-content">
+                    {{ msg.text }}
+
+                    <!-- AI Insight / Reasoning -->
+                    <div *ngIf="msg.reasoning && !msg.isUser" class="ai-reasoning">
+                        <small><strong>🧠 AI Logic:</strong> {{ msg.reasoning }}</small>
+                    </div>
+                </div>
+
+                <!-- Render Recommended Programs Card inside AI message if available -->
+                <div *ngIf="msg.programs && msg.programs.length > 0" class="program-recommendations">
+                    <div *ngFor="let program of msg.programs" class="program-card">
+                        <h4>{{ program.title }}</h4>
+                        <p>{{ program.description | slice:0:120 }}...</p>
+                        <div class="program-meta">
+                            <span class="badge">{{ program.duration }}</span>
+                            <span class="badge badge-price">{{ program.price | currency:'INR' }}</span>
+                        </div>
+                        <button class="btn-apply">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="isLoading" class="message-ai message-bubble">
+                <div class="typing-indicator">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Reply Options -->
+        <div class="options-container" *ngIf="options.length > 0 && !isLoading">
+            <button *ngFor="let opt of options" (click)="handleOptionClick(opt)" class="option-btn">
+                {{ opt }}
+            </button>
+        </div>
+
+    </div>
+</div>

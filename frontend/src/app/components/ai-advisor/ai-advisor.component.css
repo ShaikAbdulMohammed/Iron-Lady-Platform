@@ -1,0 +1,153 @@
+.advisor-container {
+    padding: 2rem 0;
+    min-height: calc(100vh - 120px);
+}
+
+.advisor-box {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+header p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.advisor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .advisor-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+.ai-response-area {
+    position: sticky;
+    top: 100px;
+}
+
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 1rem;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out;
+}
+
+.dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+}
+
+.ai-bubble {
+    background: var(--primary-color);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 20px 20px 20px 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    box-shadow: 0 10px 20px rgba(183, 28, 28, 0.2);
+}
+
+.ai-metadata {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+
+.reasoning-tag {
+    background: #fdf2f2;
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.program-highlight {
+    background: white;
+    border: 2px solid var(--accent-color);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.program-highlight::before {
+    content: 'RECOMMENDED';
+    position: absolute;
+    top: 10px;
+    right: -25px;
+    background: var(--accent-color);
+    color: white;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 4px 30px;
+    transform: rotate(45deg);
+}
+
+.program-highlight h4 {
+    color: var(--primary-color);
+    margin: 0 0 10px 0;
+}
+
+.initial-invite {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: var(--border-radius-lg);
+    border: 2px dashed #eee;
+}
+
+.initial-invite span {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1.5rem;
+}

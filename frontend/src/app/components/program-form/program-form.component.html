@@ -1,0 +1,46 @@
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2>{{ isEditMode ? 'Edit Program' : 'New Program' }}</h2>
+        <a [routerLink]="['/programs']" class="btn" style="background: #eee;">Back to Hub</a>
+    </div>
+
+    <div class="card">
+        <form [formGroup]="programForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input id="title" type="text" formControlName="title" placeholder="e.g. Full Stack Development">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <div style="position: relative;">
+                    <textarea id="description" formControlName="description" rows="3"
+                        placeholder="Program details..."></textarea>
+                    <button type="button" class="btn-ai-magic" (click)="generateDescription()"
+                        [disabled]="isGenerating || !programForm.get('title')?.value">
+                        ✨ {{ isGenerating ? 'Writing...' : 'AI Auto-Write' }}
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="duration">Duration</label>
+                <input id="duration" type="text" formControlName="duration" placeholder="e.g. 6 Months">
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" formControlName="status">
+                    <option value="Active">Active</option>
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+            <div style="margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary" [disabled]="programForm.invalid">Save</button>
+                <a routerLink="/programs" class="btn" style="margin-left: 10px; background: #ddd;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

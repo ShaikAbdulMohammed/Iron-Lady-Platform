@@ -1,0 +1,29 @@
+.btn-ai-magic {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: linear-gradient(135deg, #FFD700, #DAA520);
+    border: none;
+    color: #121212;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.btn-ai-magic:hover {
+    transform: scale(1.05);
+}
+
+.btn-ai-magic:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+textarea {
+    width: 100%;
+    /* Ensure textarea takes full width */
+}

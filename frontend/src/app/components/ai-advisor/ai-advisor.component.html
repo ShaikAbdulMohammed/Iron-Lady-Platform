@@ -1,0 +1,72 @@
+<div class="container advisor-container">
+    <div class="advisor-box">
+        <header>
+            <h2>AI Career Strategist</h2>
+            <p>Your journey to "Unstoppable" starts with a strategic diagnosis.</p>
+        </header>
+
+        <div class="advisor-grid">
+            <!-- Left: Form -->
+            <div class="form-card">
+                <form (ngSubmit)="getRecommendation()">
+                    <div class="form-group">
+                        <label>Your North Star Goal</label>
+                        <input type="text" [(ngModel)]="goal" name="goal"
+                            placeholder="e.g. CEO of a Fortune 500, Scaling my startup" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Battlefield</label>
+                        <input type="text" [(ngModel)]="experience" name="experience"
+                            placeholder="e.g. 15 Years in Corporate, Mid-Management" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Friction Point</label>
+                        <input type="text" [(ngModel)]="interest" name="interest"
+                            placeholder="e.g. Office Politics, Board Presence, Bias" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"
+                        [disabled]="isLoading || !goal || !experience || !interest">
+                        {{ isLoading ? 'Diagnosing Ambition...' : 'Get Strategy' }}
+                    </button>
+
+                    <div *ngIf="errorMessage" class="error-message">
+                        {{ errorMessage }}
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right: Response -->
+            <div class="ai-response-area">
+                <div *ngIf="isLoading" class="typing-indicator">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+
+                <div *ngIf="response" class="response-content">
+                    <div class="ai-bubble">
+                        {{ response.message }}
+                    </div>
+
+                    <div class="ai-metadata">
+                        <span class="reasoning-tag">Diagnosis: {{ response.reasoning }}</span>
+                    </div>
+
+                    <div *ngIf="response.recommendedPrograms && response.recommendedPrograms.length > 0"
+                        class="program-highlight">
+                        <h4>{{ response.recommendedPrograms[0].title }}</h4>
+                        <p>{{ response.recommendedPrograms[0].description }}</p>
+                    </div>
+                </div>
+
+                <div *ngIf="!response && !isLoading" class="initial-invite">
+                    <span>💡</span>
+                    <p>Enter your details to receive a ruthless career strategy and program recommendation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
